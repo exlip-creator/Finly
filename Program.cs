@@ -1,7 +1,13 @@
+using Microsoft.EntityFrameworkCore;
+using Finly.Data;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
+
+var connectionString = builder.Configuration.GetConnectionString("DB");
+
+builder.Services.AddDbContext<ContextDB>(options => options.UseNpgsql(connectionString));
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
