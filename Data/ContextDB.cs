@@ -23,7 +23,8 @@ namespace Finly.Data
                     .HasColumnName("id");
 
                 entity.HasIndex(e => e.NormalizedEmail)
-                    .IsUnique();
+                    .IsUnique()
+                    .HasDatabaseName("IX_Users_Email");
 
                 entity.Property(e => e.Email)
                     .IsRequired()
@@ -95,7 +96,8 @@ namespace Finly.Data
                 entity.HasKey(e => new { e.UserId, e.Id });
 
                 entity.HasIndex(e => new { e.UserId, e.NormalizedName })
-                    .IsUnique();
+                    .IsUnique()
+                    .HasDatabaseName("IX_Category_UserId_Name");
 
                 entity.Property(e => e.UserId)
                     .IsRequired()

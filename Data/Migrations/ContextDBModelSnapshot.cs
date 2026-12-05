@@ -92,7 +92,8 @@ namespace Finly.Migrations
                     b.HasKey("UserId", "Id");
 
                     b.HasIndex("UserId", "NormalizedName")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasDatabaseName("IX_Category_UserId_Name");
 
                     b.ToTable("categories", (string)null);
                 });
@@ -182,7 +183,8 @@ namespace Finly.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("NormalizedEmail")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasDatabaseName("IX_Users_Email");
 
                     b.ToTable("users", (string)null);
                 });
