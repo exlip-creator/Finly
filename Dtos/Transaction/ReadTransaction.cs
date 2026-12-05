@@ -1,8 +1,7 @@
 namespace Finly.Dtos
 {
     public sealed record ReadTransaction(
-        Guid Id,        
-        Guid UserId,
+        Guid Id,
         Guid AccountId,
         int CategoryId,
         decimal Amount,

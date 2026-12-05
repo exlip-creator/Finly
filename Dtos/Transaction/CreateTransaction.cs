@@ -9,6 +9,7 @@ namespace Finly.Dtos
         public Guid? AccountId { get; set; }
 
         [Required(ErrorMessage = "is required")]
+        [Range(0, int.MaxValue, ErrorMessage = "must be greater or equal 0")]
         public int? CategoryId { get; set; }
 
         [Required(ErrorMessage = "is required")]
@@ -16,6 +17,7 @@ namespace Finly.Dtos
         public string? Type { get; set; }
 
         [Required(ErrorMessage = "is required")]
+        [PositiveAmount]
         public decimal? Amount { get; set; }
 
         [Required(ErrorMessage = "is required")]

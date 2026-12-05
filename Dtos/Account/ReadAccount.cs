@@ -4,10 +4,9 @@ namespace Finly.Dtos
 {
     public sealed record ReadAccount(
         Guid Id,
-        Guid UserId,
         string Name,
-        decimal StartBalance,
-        AccountCurrency Currency,
+        decimal Balance,
+        string Currency,
         bool IsArchived,
         DateTime CreatedAt
     );

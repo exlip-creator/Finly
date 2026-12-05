@@ -1,7 +1,7 @@
 namespace Finly.Dtos
 {
     public sealed record ReadUser(
-        Guid id,
+        Guid Id,
         string Email,
         DateTime CreatedAt
     );
