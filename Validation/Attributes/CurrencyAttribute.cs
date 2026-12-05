@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Finly.Models;
 
-namespace Finly.Validation
+namespace Finly.Validation.Attributes
 {
     public sealed class CurrencyAttribute : ValidationAttribute
     {

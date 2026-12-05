@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using Finly.Validation;
+using Finly.Validation.Attributes;
 
 namespace Finly.Dtos
 {
