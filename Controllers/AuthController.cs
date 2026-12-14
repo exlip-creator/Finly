@@ -38,7 +38,7 @@ namespace Finly.Controllers
                         detail: "A user with this email already exists.",
                         extensions: new Dictionary<string, object?>
                         {
-                            ["code"] = ErrorCodes.EmailAlreadyExists
+                            ["code"] = result.ErrorCode
                         }
                     ),
 

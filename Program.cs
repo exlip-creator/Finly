@@ -6,7 +6,6 @@ using Finly.Services;
 using System.Diagnostics;
 using Finly.Errors;
 using Microsoft.AspNetCore.Mvc;
-using Finly.Dtos;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Logging.ClearProviders();
@@ -39,7 +38,7 @@ builder.Services.AddProblemDetails(options =>
 
         if (problem.Status == StatusCodes.Status500InternalServerError)
         {
-            problem.Title = "An unexpected error occured";
+            problem.Title = "An unexpected error occurred.";
             problem.Detail = null;
             problem.Extensions["code"] = ErrorCodes.InternalServerError;
             return;

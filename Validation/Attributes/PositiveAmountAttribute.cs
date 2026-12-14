@@ -14,7 +14,7 @@ namespace Finly.Validation.Attributes
                 return true;
             }
 
-            return value is decimal amount && amount >= 0m;
+            return value is decimal amount && amount > 0m;
         }
     }
 }
