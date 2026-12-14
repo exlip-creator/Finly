@@ -1,5 +1,6 @@
 using Finly.Data;
 using Finly.Dtos;
+using Finly.Errors;
 using Finly.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -9,7 +10,9 @@ namespace Finly.Services
 {
     public sealed class AuthService(ContextDB db, IPasswordHasher<User> passwordHasher) : IAuthService
     {
-        public async Task<CreateResult<Guid>> RegisterAsync(CreateUser request)
+        public async Task<CreateResult<ReadUser>> RegisterAsync(
+            CreateUser request,
+            CancellationToken cancellationToken)
         {
             var user = new User
             {
@@ -23,7 +26,7 @@ namespace Finly.Services
 
             try
             {
-                await db.SaveChangesAsync();
+                await db.SaveChangesAsync(cancellationToken);
             }
             catch (DbUpdateException exception)
                 when (exception.InnerException is PostgresException
@@ -34,20 +37,22 @@ namespace Finly.Services
             {
                 db.Entry(user).State = EntityState.Detached;
 
-                return new CreateResult<Guid>(
+                return new CreateResult<ReadUser>(
                     null,
                     CreateStatus.Conflict,
-                    new Dictionary<string, string[]>
-                    {
-                        ["Email"] = ["already exists"]
-                    }
+                    ErrorCodes.EmailAlreadyExists
                 );
             }
 
-            return new CreateResult<Guid>(
+            var newUser = new ReadUser(
                 user.Id,
-                CreateStatus.Success,
-                null
+                user.Email,
+                user.CreatedAt
+            );
+
+            return new CreateResult<ReadUser>(
+                newUser,
+                CreateStatus.Success
             );
         }
     }

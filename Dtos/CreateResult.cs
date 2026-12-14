@@ -8,9 +8,10 @@ namespace Finly.Dtos
         Conflict
     }
 
-    public sealed record CreateResult<TId>(
-        TId? Id,
+    public sealed record CreateResult<TRead>(
+        TRead? Data,
         CreateStatus Status,
-        Dictionary<string, string[]>? Errors
-    ) where TId: struct;
+        string? ErrorCode = null,
+        Dictionary<string, string[]>? Errors = null
+    ) where TRead: class;
 }

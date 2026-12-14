@@ -20,7 +20,7 @@ namespace Finly.Dtos
         [RegularExpression(_emailPattern, ErrorMessage = "invalid email format")]
         public string? Email { get; set; } 
 
-        [Required(ErrorMessage = "is required.")]
+        [Required(ErrorMessage = "is required")]
         [MinLength(8, ErrorMessage = "must be at least 8 characters long")]
         [RegularExpression(
             _passwordPattern, 

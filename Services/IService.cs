@@ -10,7 +10,7 @@ namespace Finly.Services
     {
         Task<ICollection<TRead>> GetAllAsync();
         Task<TRead> GetByIdAsync(TId id);
-        Task<CreateResult<TId>> CreateAsync(TCreate request);
+        Task<CreateResult<TRead>> CreateAsync(TCreate request);
         Task<TRead> UpdateAsync(TId id, TUpdate request);
         Task<bool> DeleteAsync(TId id);
     }

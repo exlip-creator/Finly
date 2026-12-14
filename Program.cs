@@ -3,6 +3,9 @@ using Finly.Data;
 using Microsoft.AspNetCore.Identity;
 using Finly.Models;
 using Finly.Services;
+using System.Diagnostics;
+using Finly.Errors;
+using Microsoft.AspNetCore.Mvc;
 using Finly.Dtos;
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,7 +22,55 @@ builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
+builder.Services.AddProblemDetails(options =>
+{
+    options.CustomizeProblemDetails = context =>
+    {
+        var problem = context.ProblemDetails;
+        var httpContext = context.HttpContext;
+
+        problem.Extensions["traceId"] = Activity.Current?.Id ?? httpContext.TraceIdentifier;
+
+        if (problem is ValidationProblemDetails)
+        {
+            problem.Extensions["code"] = ErrorCodes.ValidationError;
+            return;
+        }
+
+        if (problem.Status == StatusCodes.Status500InternalServerError)
+        {
+            problem.Title = "An unexpected error occured";
+            problem.Detail = null;
+            problem.Extensions["code"] = ErrorCodes.InternalServerError;
+            return;
+        }
+
+        var errorCode = problem.Status switch
+        {
+            StatusCodes.Status400BadRequest => ErrorCodes.BadRequest,
+
+            StatusCodes.Status401Unauthorized => ErrorCodes.Unauthorized,
+
+            StatusCodes.Status403Forbidden => ErrorCodes.Forbidden,
+
+            StatusCodes.Status404NotFound => ErrorCodes.NotFound,
+
+            StatusCodes.Status409Conflict => ErrorCodes.Conflict,
+
+            _ => null
+        };
+
+        if (errorCode is not null)
+        {
+            problem.Extensions.TryAdd("code", errorCode);   
+        }
+    };
+});
+
 var app = builder.Build();
+
+app.UseExceptionHandler();
+app.UseStatusCodePages();
 
 if (app.Environment.IsDevelopment())
 {

@@ -4,6 +4,6 @@ namespace Finly.Services
 {
     public interface IAuthService
     {
-        Task<CreateResult<Guid>> RegisterAsync(CreateUser request);
+        Task<CreateResult<ReadUser>> RegisterAsync(CreateUser request, CancellationToken cancellationToken);
     }
 }
