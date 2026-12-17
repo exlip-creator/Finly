@@ -22,16 +22,16 @@ namespace Finly.Controllers
 
             return result.Status switch
             {
-                Status.Success when result.Data is not null => 
+                ServiceStatus.Success when result.Data is not null => 
                     StatusCode(
                         StatusCodes.Status201Created,
                         result.Data
                     ),
 
-                Status.ValidationError when result.Errors is not null =>
+                ServiceStatus.ValidationError when result.Errors is not null =>
                     CreateValidationError(result.Errors),
 
-                Status.Conflict when result.ErrorCode == ErrorCodes.EmailAlreadyExists =>
+                ServiceStatus.Conflict when result.ErrorCode == ErrorCodes.EmailAlreadyExists =>
                     Problem(
                         statusCode: StatusCodes.Status409Conflict,
                         title: "Email already exists",

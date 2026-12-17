@@ -2,7 +2,7 @@ namespace Finly.Dtos
 {
     public sealed record LoginResult(
         LoginResponse? Data,
-        Status Status,
+        ServiceStatus Status,
         string? ErrorCode = null
     );
 }

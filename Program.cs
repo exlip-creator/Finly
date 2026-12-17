@@ -6,10 +6,17 @@ using Finly.Services;
 using System.Diagnostics;
 using Finly.Errors;
 using Microsoft.AspNetCore.Mvc;
+using Finly.Options;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
+
+builder.Services.AddOptions<JwtOptions>()
+    .BindConfiguration(JwtOptions.SectionName)
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
 
 var connectionString = builder.Configuration.GetConnectionString("DB");
 

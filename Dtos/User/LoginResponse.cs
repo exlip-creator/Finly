@@ -1,7 +1,7 @@
 namespace Finly.Dtos
 {
     public sealed record LoginResponse(
-        string Token,
+        string AccessToken,
         DateTime ExpiresAt,
         string TokenType
     );

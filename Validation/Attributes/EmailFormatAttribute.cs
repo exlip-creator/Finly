@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.RegularExpressions;
 
-namespace Finly.Validation
+namespace Finly.Validation.Attributes
 {
     public sealed class EmailFormatAttribute : ValidationAttribute
     {
