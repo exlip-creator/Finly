@@ -5,7 +5,7 @@ namespace Finly.Validation.Attributes
 {
     public sealed class PositiveAmountAttribute : ValidationAttribute
     {
-        public PositiveAmountAttribute() : base("must be greater or equal 0") {}
+        public PositiveAmountAttribute() : base("must be greater than 0") {}
 
         public override bool IsValid(object? value)
         {

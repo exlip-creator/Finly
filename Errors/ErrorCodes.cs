@@ -17,5 +17,7 @@ namespace Finly.Errors
         public const string InternalServerError = "internal_server_error";
 
         public const string EmailAlreadyExists = "email_already_exists";
+
+        public const string InvalidCredentials = "invalid_credentials";
     }
 }

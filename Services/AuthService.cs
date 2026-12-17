@@ -39,7 +39,7 @@ namespace Finly.Services
 
                 return new CreateResult<ReadUser>(
                     null,
-                    CreateStatus.Conflict,
+                    Status.Conflict,
                     ErrorCodes.EmailAlreadyExists
                 );
             }
@@ -52,7 +52,7 @@ namespace Finly.Services
 
             return new CreateResult<ReadUser>(
                 newUser,
-                CreateStatus.Success
+                Status.Success
             );
         }
     }

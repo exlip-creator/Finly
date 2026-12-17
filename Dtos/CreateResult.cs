@@ -1,16 +1,17 @@
 namespace Finly.Dtos
 {
-    public enum CreateStatus
+    public enum Status
     {
         Success,
         ValidationError,
         NotFound,
-        Conflict
+        Conflict,
+        InvalidCredentials
     }
 
     public sealed record CreateResult<TRead>(
         TRead? Data,
-        CreateStatus Status,
+        Status Status,
         string? ErrorCode = null,
         Dictionary<string, string[]>? Errors = null
     ) where TRead: class;
