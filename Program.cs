@@ -8,6 +8,9 @@ using Finly.Errors;
 using Microsoft.AspNetCore.Mvc;
 using Finly.Options;
 using Microsoft.Extensions.Options;
+using DotNetEnv;
+
+Env.NoClobber().Load();
 
 var builder = WebApplication.CreateBuilder(args);
 
