@@ -10,7 +10,7 @@ namespace Finly.Dtos
             @"(?=.*[0-9])" +
             @"(?=.*[!@#$%^&*()_+{}\[\]:;<>,.?~\\/-]).*\z";
 
-        [Required(ErrorMessage = "is required")]
+        [Required(ErrorMessage = "{0}: is required")]
         [EmailFormat]
         public string? Email 
         { 
@@ -18,11 +18,11 @@ namespace Finly.Dtos
             set => field = value?.Trim(); 
         } 
 
-        [Required(ErrorMessage = "is required")]
-        [MinLength(8, ErrorMessage = "must be at least 8 characters long")]
+        [Required(ErrorMessage = "{0}: is required")]
+        [MinLength(8, ErrorMessage = "{0}: must be at least {1} characters long")]
         [RegularExpression(
             _passwordPattern, 
-            ErrorMessage = "must contain at least one letter, one number, and one special character")]
+            ErrorMessage = "{0}: must contain at least one letter, one number, and one special character")]
         public string? Password { get; set; }
     }
 }

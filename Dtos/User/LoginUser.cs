@@ -5,7 +5,7 @@ namespace Finly.Dtos
 {
     public sealed class LoginUser
     {
-        [Required(ErrorMessage = "is required")]
+        [Required(ErrorMessage = "{0}: is required")]
         [EmailFormat]
         public string? Email 
         { 
@@ -13,7 +13,7 @@ namespace Finly.Dtos
             set => field = value?.Trim();
         }
 
-        [Required(ErrorMessage = "is required")]
+        [Required(ErrorMessage = "{0}: is required")]
         public string? Password { get; set; }
     }
 }
