@@ -18,7 +18,6 @@ namespace Finly.Options
         [Required(ErrorMessage = "{0}: is required")]
         public string PublicKey { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "{0}: is required")]
         [Range(1, 60, ErrorMessage = "{0}: must be between {1} and {2} minutes")]
         public int ExpirationMinutes { get; set; }
     }

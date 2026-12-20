@@ -23,6 +23,8 @@ builder.Services.AddOptions<JwtOptions>()
     .ValidateDataAnnotations()
     .ValidateOnStart();
 
+builder.Services.AddSingleton<ITokenService, TokenService>();
+
 var connectionString = builder.Configuration.GetConnectionString("DB");
 
 builder.Services.AddDbContext<ContextDB>(options => options.UseNpgsql(connectionString));
