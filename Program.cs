@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 using Finly.Options;
 using Microsoft.Extensions.Options;
 using DotNetEnv;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 
 Env.NoClobber().Load();
 
@@ -24,6 +25,7 @@ builder.Services.AddOptions<JwtOptions>()
     .ValidateOnStart();
 
 builder.Services.AddSingleton<ITokenService, TokenService>();
+builder.Services.AddSingleton<DummyPasswordHash>();
 
 var connectionString = builder.Configuration.GetConnectionString("DB");
 
@@ -34,6 +36,14 @@ builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
+
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer();
+
+builder.Services.AddSingleton<IConfigureOptions<JwtBearerOptions>, ConfigureJwtBearerOptions>();
+
+builder.Services.AddAuthorization();
 
 builder.Services.AddProblemDetails(options =>
 {
@@ -81,6 +91,9 @@ builder.Services.AddProblemDetails(options =>
 });
 
 var app = builder.Build();
+
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();
